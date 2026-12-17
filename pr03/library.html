@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Библиотека</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="top">
+    <h1>Городская библиотека</h1>
+    <nav>
+      <a href="#catalog">Каталог</a>
+      <a href="#my">Мои книги</a>
+    </nav>
+    <p id="auth">Читатель — Анна</p>
+  </header>
+
+  <main>
+    <section id="catalog">
+      <h2>Каталог</h2>
+      <form id="search-form">
+        <input type="search" name="q" aria-label="Название или автор" placeholder="Название или автор">
+        <select name="genre" aria-label="Жанр">
+          <option value="">Все жанры</option>
+          <option value="Роман">Роман</option>
+          <option value="Фантастика">Фантастика</option>
+          <option value="Повесть">Повесть</option>
+        </select>
+        <button type="submit">Найти</button>
+      </form>
+
+      <p id="count" aria-live="polite"></p>
+      <div class="table-wrap">
+      <table id="books">
+        <thead>
+          <tr>
+            <th data-sort="title"><button type="button">Название</button></th>
+            <th data-sort="author"><button type="button">Автор</button></th>
+            <th data-sort="year"><button type="button">Год</button></th>
+            <th data-sort="genre"><button type="button">Жанр</button></th>
+            <th data-sort="rating"><button type="button">Рейтинг</button></th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="my">
+      <h2>Мои книги</h2>
+      <ul id="my-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>© Городская библиотека, <span id="year">2026</span></small>
+  </footer>
+
+  <script src="data.js" defer></script>
+  <script src="library.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

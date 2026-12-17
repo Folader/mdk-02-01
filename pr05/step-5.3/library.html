@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Библиотека</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="top">
+    <h1>Городская библиотека</h1>
+    <nav>
+      <a href="#catalog">Каталог</a>
+      <a href="#add">Добавить книгу</a>
+      <a href="#my">Мои книги</a>
+    </nav>
+    <p id="auth"></p>
+  </header>
+  <p id="message" role="status"></p>
+
+  <main inert>
+    <section id="login" class="hidden">
+      <h2>Вход</h2>
+      <form id="login-form" novalidate>
+        <label>Логин <input name="login" autocomplete="username" required></label>
+        <label>Пароль <input name="password" autocomplete="current-password" type="password" required></label>
+        <button type="submit">Войти</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="catalog">
+      <h2>Каталог</h2>
+      <form id="search-form">
+        <input type="search" name="q" aria-label="Название или автор" placeholder="Название или автор">
+        <select name="genre" aria-label="Жанр">
+          <option value="">Все жанры</option>
+          <option value="Роман">Роман</option>
+          <option value="Фантастика">Фантастика</option>
+          <option value="Повесть">Повесть</option>
+        </select>
+        <button type="submit">Найти</button>
+      </form>
+
+      <p id="count" aria-live="polite"></p>
+      <div class="table-wrap">
+      <table id="books">
+        <thead>
+          <tr>
+            <th data-sort="title"><button type="button">Название</button></th>
+            <th data-sort="author"><button type="button">Автор</button></th>
+            <th data-sort="year"><button type="button">Год</button></th>
+            <th data-sort="genre"><button type="button">Жанр</button></th>
+            <th data-sort="rating"><button type="button">Рейтинг</button></th>
+            <th>Действие</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="add">
+      <h2>Добавить книгу</h2>
+      <form id="add-form" novalidate>
+        <label>Название <input name="title" required minlength="2"></label>
+        <label>Автор <input name="author" required></label>
+        <label>Год <input name="year" type="number" required min="1450" max="2026"></label>
+        <label>Жанр
+          <select name="genre" required>
+            <option value="">— выберите —</option>
+            <option value="Роман">Роман</option>
+            <option value="Фантастика">Фантастика</option>
+            <option value="Повесть">Повесть</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Состояние</legend>
+          <label><input type="radio" name="condition" value="new" checked> Новая</label>
+          <label><input type="radio" name="condition" value="used"> Б/у</label>
+        </fieldset>
+        <label><input type="checkbox" name="available" checked> Доступна для выдачи</label>
+        <button type="submit">Добавить</button>
+        <button type="reset">Очистить</button>
+        <p id="add-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="my">
+      <h2>Мои книги</h2>
+      <p id="my-note"></p>
+      <ul id="my-list"></ul>
+      <h3 id="history-title" hidden>История</h3>
+      <ul id="history"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>© Городская библиотека, <span id="year">2026</span></small>
+  </footer>
+
+  <script src="library.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

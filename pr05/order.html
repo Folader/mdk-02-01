@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Порядок загрузки документа</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="order.js"></script>
+  <script defer src="order2.js"></script>
+</head>
+<body>
+  <h1>Порядок загрузки документа</h1>
+  <ol id="events"></ol>
+  <p>Оба скрипта с defer выполняются после разбора HTML в порядке подключения. Затем срабатывает DOMContentLoaded, а после загрузки ресурсов окна — load.</p>
+  <a href="library.html">К библиотеке</a>
+</body>
+</html>
