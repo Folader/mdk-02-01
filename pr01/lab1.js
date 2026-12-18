@@ -18,8 +18,7 @@
 
 // 1.2
 {
-  // В childNodes входят в том числе текстовые узлы с отступами и переносами.
-  // В children попадают только элементы.
+  // childNodes учитывает и текст между тегами, children считает только элементы.
   for (const selector of ["nav", "#my-list", "#my", "main"]) {
     const node = document.querySelector(selector);
     console.log(selector, node.childNodes.length, node.children.length);
@@ -83,17 +82,15 @@
   for (const genre of ["Роман", "Фантастика", "Повесть"]) console.log(genre, titlesByGenre(genre));
 }
 
-// 1.5. Первый способ. Запускать каждый способ отдельно после F5.
+// 1.5
 {
   const rows = document.getElementsByClassName("book");
   while (rows.length) rows[0].remove();
   console.log(document.getElementsByClassName("book").length);
 }
 
-// 1.5. Второй способ. Обновить страницу перед выполнением этого блока.
+// 1.5
 {
   document.querySelector("#books tbody").replaceChildren();
   console.log(document.getElementsByClassName("book").length);
 }
-
-// 1.6. Функции подключены из scout.js. Проверять на полной таблице после F5.

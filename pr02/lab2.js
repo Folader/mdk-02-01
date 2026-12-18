@@ -1,4 +1,3 @@
-// Вставить data.js в консоль, затем выполнять блоки на исходной странице.
 // 2.1
 {
   document.querySelector("h1").textContent = "Библиотека колледжа";
@@ -11,11 +10,10 @@
   const name = "<b>Анна</b>";
   auth.textContent = "Здравствуйте, " + name + "!";
   auth.insertAdjacentHTML("beforeend", link);
-  console.log(auth.textContent); // Теги видны как часть имени.
+  console.log(auth.textContent); // textContent выводит <b> и </b> как текст.
   auth.innerHTML = "Здравствуйте, " + name + "!";
   auth.insertAdjacentHTML("beforeend", link);
-  console.log(auth.textContent); // Браузер разобрал разметку и выделил имя жирным.
-  // Для текста из формы используем textContent.
+  console.log(auth.textContent); // innerHTML выделяет имя жирным.
 }
 
 // 2.2
@@ -65,7 +63,7 @@
   document.head.append(style);
 }
 
-// 2.4. Уровень A
+// 2.4
 {
   const list = document.getElementById("my-list");
   function item(title) {
@@ -85,7 +83,7 @@
   document.querySelector("#books tbody").append(copy);
 }
 
-// 2.4. Уровень B. Выполнить отдельно после F5.
+// 2.4
 {
   const list = document.getElementById("my-list");
   list.insertAdjacentHTML("beforebegin", "<p>Книги на руках</p>");

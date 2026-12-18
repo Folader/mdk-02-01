@@ -1,4 +1,3 @@
-// 5.2. Запускать через локальный HTTP-сервер.
 (async () => {
   const response = await fetch("seed.json");
   const data = await response.json();

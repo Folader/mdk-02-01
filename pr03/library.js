@@ -12,7 +12,6 @@ class Library {
       (!genre || book.genre === genre) &&
       (book.title.toLowerCase().includes(text) || book.author.toLowerCase().includes(text))
     );
-    // filter вернул новый массив. Порядок исходных книг не меняется.
     if (sortKey) {
       result.sort((a, b) => {
         const left = a[sortKey];

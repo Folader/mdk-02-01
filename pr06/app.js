@@ -18,7 +18,7 @@ function createRow(book) {
 function renderCatalog(list) {
   const body = $("#books tbody").empty();
   for (const book of list) body.append(createRow(book));
-  $("#count").text(list.length ? "Найдено книг: " + list.length : "Книги не найдены");
+  $("#count").text(list.length ? "Книг в списке: " + list.length : "Книги не найдены");
   $("th[data-sort]").each(function () {
     const active = $(this).data("sort") === state.sortKey;
     $(this).attr("aria-sort", active ? (state.sortDir === 1 ? "ascending" : "descending") : "none");
@@ -58,11 +58,11 @@ function renderMyBooks() {
   const historyList = $("#history").empty();
   $("#history-title").prop("hidden", true);
   if (!user) {
-    $("#my-note").text("Войдите, чтобы увидеть свои книги.");
+    $("#my-note").text("Войдите, чтобы посмотреть список.");
     return;
   }
   const active = library.getActiveLoans(user.id);
-  $("#my-note").text(active.length ? "" : "На руках нет книг.");
+  $("#my-note").text(active.length ? "" : "Книг на руках нет.");
   for (const loan of active) {
     const book = library.books.find(b => b.id === loan.bookId);
     const li = $("<li>").attr("data-book-id", book.id).text(book.title + " — взята " + loan.takenAt + " ");
@@ -109,7 +109,7 @@ $("#books thead").on("click", "th[data-sort]", function () {
 });
 $("#books tbody").on("click", ".take", function () {
   const id = $(this).closest("tr").data("id");
-  act(() => library.takeBook(id), "Книга добавлена в «Мои книги».");
+  act(() => library.takeBook(id), "Книга выдана.");
 });
 
 function toggleLogin(open) {
@@ -149,7 +149,7 @@ $("#add-form").on("submit", function (event) {
     $("#search-form").trigger("reset");
     state.query = state.genre = "";
     refresh();
-    showMessage("В каталог добавлена книга «" + book.title + "».");
+    showMessage("«" + book.title + "» теперь в каталоге.");
   } catch (error) {
     $("#add-error").text(error.message);
   }

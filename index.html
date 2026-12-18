@@ -3,36 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Практические работы по МДК 02.01</title>
+  <title>МДК 02.01. Практические работы</title>
   <style>
-    body { font: 16px/1.5 Arial, sans-serif; color: #111; background: white; margin: 40px auto; max-width: 760px; padding: 0 20px; }
-    h1 { font-size: 30px; line-height: 1.2; margin-bottom: 8px; }
-    p { margin: 6px 0 18px; }
+    body { max-width: 720px; margin: 32px auto; padding: 0 18px; font: 16px/1.5 Arial, sans-serif; color: #111; background: white; }
+    h1 { font-size: 26px; margin: 0; }
+    p { margin: 4px 0; }
     a { color: inherit; text-underline-offset: 3px; }
-    ol { padding: 0; list-style-position: inside; }
-    li { border-top: 1px solid #999; padding: 14px 0; font-weight: bold; }
-    li p { font-weight: normal; margin: 4px 0 0 20px; }
-    li:last-child { border-bottom: 1px solid #999; }
+    ol { padding-left: 24px; margin: 24px 0; }
+    li { margin-bottom: 18px; }
+    li > a:first-child, li::marker { font-weight: bold; }
+    footer { border-top: 1px solid #999; padding-top: 10px; }
   </style>
 </head>
 <body>
   <h1>Городская библиотека</h1>
-  <p>Практические работы по МДК 02.01 · Группа 02-25</p>
+  <p>МДК 02.01, группа 02-25</p>
   <ol>
-    <li><a href="pr01/library.html">BOM, DOM, навигация и поиск</a>
-      <p><a href="pr01/lab1.js">Задания для консоли</a> · <a href="pr01/scout.js">Функции чтения каталога</a></p></li>
-    <li><a href="pr02/library.html">Манипуляции с DOM</a>
-      <p>В консоли стенда выполните <a href="pr02/data.js">data.js</a>, затем нужный блок из <a href="pr02/lab2.js">lab2.js</a>.</p></li>
-    <li><a href="pr03/library.html">Узлы и события</a>
-      <p>Поиск, сортировка и выдача книг. <a href="pr03/console.js">Опыты 3.1–3.3</a></p></li>
-    <li><a href="pr04/library.html">Формы, перехват и всплытие</a>
-      <p>Вход, добавление, возврат и оценка книг. <a href="pr04/console.js">Опыты 4.1</a></p></li>
-    <li><a href="pr05/library.html">События документа и AJAX</a>
-      <p><a href="pr05/order.html">Порядок загрузки</a> · <a href="pr05/console.js">Запросы fetch</a> · <a href="pr05/step-5.3/library.html">Версия без сохранения</a></p></li>
-    <li><a href="pr06/library.html">Работа с DOM через jQuery</a>
-      <p>Библиотека с сохранением данных в браузере.</p></li>
+    <li>
+      <a href="pr01/library.html">BOM и DOM. Поиск элементов</a>
+      <p>Задания 1.1–1.5 из <a href="pr01/lab1.js">lab1.js</a> выполняются в консоли. Перед каждым способом очистки таблицы нажмите F5.</p>
+      <p>В задании 1.6 функции из <a href="pr01/scout.js">scout.js</a> уже подключены к странице.</p>
+    </li>
+    <li>
+      <a href="pr02/library.html">Изменение DOM</a>
+      <p>Сначала выполните в консоли <a href="pr02/data.js">data.js</a>, затем нужный блок из <a href="pr02/lab2.js">lab2.js</a>. Для второго варианта 2.4 обновите страницу.</p>
+    </li>
+    <li>
+      <a href="pr03/library.html">Узлы и события</a>
+      <p>Блоки 3.1 и 3.2 запускаются в <a href="pr02/library.html">исходном каталоге</a>, блок 3.3 — на странице третьей работы.</p>
+      <a href="pr03/console.js">Код для консоли</a>
+    </li>
+    <li>
+      <a href="pr04/library.html">Формы и всплытие событий</a>
+      <p>Для 4.1 откройте <a href="pr03/library.html">третью работу</a>, выполните первый блок в консоли и нажмите «Взять» у книги «Мастер и Маргарита». После F5 повторите со вторым блоком.</p>
+      <a href="pr04/console.js">Оба блока для задания 4.1</a>
+    </li>
+    <li>
+      <a href="pr05/library.html">События документа и AJAX</a>
+      <p><a href="pr05/order.html">5.1. Порядок загрузки</a></p>
+      <p><a href="pr05/console.js">5.2. Запросы fetch в консоли</a></p>
+      <p><a href="pr05/step-5.3/library.html">5.3. Загрузка из JSON</a></p>
+      <p><a href="pr05/library.html">5.4. Сохранение в localStorage</a></p>
+    </li>
+    <li><a href="pr06/library.html">Работа с DOM через jQuery</a></li>
   </ol>
-  <p>Учебные учётные записи для работ 4–6 — <code>anna</code> / <code>1234</code> и <code>boris</code> / <code>qwerty</code>.</p>
-  <p>Для работ 5 и 6 откройте эту страницу через Live Server.</p>
+  <footer>
+    <p>Вход в работах 4–6 — <code>anna</code> / <code>1234</code> или <code>boris</code> / <code>qwerty</code>.</p>
+    <p>Для работ 5 и 6 запустите <code>index.html</code> через Live Server.</p>
+  </footer>
 </body>
 </html>

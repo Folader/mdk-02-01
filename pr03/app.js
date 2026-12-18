@@ -24,7 +24,7 @@ function createRow(book) {
 
 function renderCatalog(list) {
   document.querySelector("#books tbody").replaceChildren(...list.map(createRow));
-  document.getElementById("count").textContent = list.length ? "Найдено книг: " + list.length : "Книги не найдены";
+  document.getElementById("count").textContent = list.length ? "Книг в списке: " + list.length : "Книги не найдены";
   for (const th of document.querySelectorAll("th[data-sort]")) {
     const active = th.dataset.sort === state.sortKey;
     th.setAttribute("aria-sort", active ? (state.sortDir === 1 ? "ascending" : "descending") : "none");

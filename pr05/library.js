@@ -39,7 +39,6 @@ class Library {
       (!genre || book.genre === genre) &&
       (book.title.toLowerCase().includes(text) || book.author.toLowerCase().includes(text))
     );
-    // filter вернул новый массив. Порядок исходных книг не меняется.
     if (sortKey) {
       result.sort((a, b) => {
         const left = a[sortKey];
@@ -74,7 +73,6 @@ class Library {
     return this.loans.filter(loan => loan.userId === userId && !loan.returnedAt);
   }
 
-  // В исходном каталоге книга №2 доступна, хотя есть незакрытая выдача.
   checkAvailability() {
     for (const loan of this.loans) {
       if (loan.returnedAt) continue;

@@ -23,7 +23,7 @@ function createRow(book) {
 
 function renderCatalog(list) {
   document.querySelector("#books tbody").replaceChildren(...list.map(createRow));
-  document.getElementById("count").textContent = list.length ? "Найдено книг: " + list.length : "Книги не найдены";
+  document.getElementById("count").textContent = list.length ? "Книг в списке: " + list.length : "Книги не найдены";
   for (const th of document.querySelectorAll("th[data-sort]")) {
     const active = th.dataset.sort === state.sortKey;
     th.setAttribute("aria-sort", active ? (state.sortDir === 1 ? "ascending" : "descending") : "none");
@@ -73,11 +73,11 @@ function renderMyBooks() {
   historyList.replaceChildren();
   document.getElementById("history-title").hidden = !user;
   if (!user) {
-    note.textContent = "Войдите, чтобы увидеть свои книги.";
+    note.textContent = "Войдите, чтобы посмотреть список.";
     return;
   }
   const active = library.getActiveLoans(user.id);
-  note.textContent = active.length ? "" : "На руках нет книг.";
+  note.textContent = active.length ? "" : "Книг на руках нет.";
   for (const loan of active) {
     const book = library.books.find(b => b.id === loan.bookId);
     const li = document.createElement("li");
@@ -142,7 +142,7 @@ document.querySelector("#books tbody").addEventListener("click", event => {
   const button = event.target.closest("button.take");
   if (!button) return;
   const id = Number(button.closest("tr").dataset.id);
-  act(() => library.takeBook(id), "Книга добавлена в «Мои книги».");
+  act(() => library.takeBook(id), "Книга выдана.");
 });
 
 function toggleLogin(open) {
@@ -185,7 +185,7 @@ addForm.addEventListener("submit", event => {
     search.reset();
     state.query = state.genre = "";
     refresh();
-    showMessage("В каталог добавлена книга «" + book.title + "».");
+    showMessage("«" + book.title + "» теперь в каталоге.");
   } catch (error) {
     document.getElementById("add-error").textContent = error.message;
   }

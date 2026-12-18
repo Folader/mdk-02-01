@@ -1,4 +1,3 @@
-// 1.6
 function getBookRows() {
   return Array.from(document.querySelectorAll("tr.book"));
 }

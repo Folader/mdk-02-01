@@ -1,4 +1,3 @@
-// 3.1. Выполнять на исходном стенде pr02/library.html.
 {
   const tbody = document.querySelector("#books tbody");
   tbody.prepend(tbody.lastElementChild);
@@ -18,7 +17,6 @@
   }
 }
 
-// 3.2. На том же стенде.
 {
   const btn = document.getElementById("login-btn");
   const section = document.getElementById("login");
@@ -44,7 +42,6 @@
   });
 }
 
-// 3.3. Для этого блока открыть pr03/library.html.
 {
   console.log(library.find().length);
   console.log(library.find({ query: "БУЛ" }).map(b => b.title));
